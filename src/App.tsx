@@ -12,6 +12,8 @@ import { INITIAL_COURSES, normCode } from './data/courses';
 import type { Course, CourseStatus, FilterValue } from './types/curriculum';
 
 const STORAGE_KEY = 'utp_malla_sist26p3a_statuses_v1';
+const CURRENT_CYCLE_STORAGE_KEY = 'utp_malla_sist26p3a_current_cycle_v1';
+const HIDE_PREV_CYCLES_STORAGE_KEY = 'utp_malla_sist26p3a_hide_prev_cycles_v1';
 
 function loadSavedStatuses(): Record<string, CourseStatus> {
   try {
@@ -24,6 +26,45 @@ function loadSavedStatuses(): Record<string, CourseStatus> {
   }
 }
 
+function inferCurrentCycle(courses: Course[]): number {
+  const inProgressCycles = courses
+    .filter((c) => c.status === 'EN CURSO')
+    .map((c) => c.cycle);
+  if (inProgressCycles.length > 0) {
+    return Math.min(...inProgressCycles);
+  }
+  const pendingCycles = courses
+    .filter((c) => c.status === 'PENDIENTE' || c.status === 'DESAPROBADO')
+    .map((c) => c.cycle);
+  if (pendingCycles.length > 0) {
+    return Math.min(...pendingCycles);
+  }
+  return 1;
+}
+
+function loadSavedCurrentCycle(fallbackCourses: Course[]): number {
+  try {
+    const raw = window.localStorage.getItem(CURRENT_CYCLE_STORAGE_KEY);
+    if (raw) {
+      const parsed = Number(raw);
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 10) {
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return inferCurrentCycle(fallbackCourses);
+}
+
+function loadSavedHidePreviousCycles(): boolean {
+  try {
+    return window.localStorage.getItem(HIDE_PREV_CYCLES_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
   const [statusOverrides, setStatusOverrides] = useState<Record<string, CourseStatus>>(() =>
     loadSavedStatuses()
@@ -33,6 +74,12 @@ export default function App() {
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
   const [showAllLines, setShowAllLines] = useState(false);
   const [scrollTargetCode, setScrollTargetCode] = useState<string | null>(null);
+  const [currentCycle, setCurrentCycle] = useState<number>(() =>
+    loadSavedCurrentCycle(INITIAL_COURSES)
+  );
+  const [hidePreviousCycles, setHidePreviousCycles] = useState<boolean>(() =>
+    loadSavedHidePreviousCycles()
+  );
 
   const courses: Course[] = useMemo(() => {
     return INITIAL_COURSES.map((c) => ({
@@ -76,6 +123,22 @@ export default function App() {
       // Ignore storage quota or private mode failures
     }
   }, [statusOverrides]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CURRENT_CYCLE_STORAGE_KEY, String(currentCycle));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [currentCycle]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(HIDE_PREV_CYCLES_STORAGE_KEY, String(hidePreviousCycles));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [hidePreviousCycles]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -129,6 +192,10 @@ export default function App() {
         onSearchChange={setSearchQuery}
         showAllLines={showAllLines}
         onToggleLines={() => setShowAllLines((prev) => !prev)}
+        currentCycle={currentCycle}
+        onCurrentCycleChange={setCurrentCycle}
+        hidePreviousCycles={hidePreviousCycles}
+        onToggleHidePreviousCycles={() => setHidePreviousCycles((prev) => !prev)}
         hasCustomEdits={hasCustomEdits}
         onResetStatuses={handleResetStatuses}
       />
@@ -144,6 +211,8 @@ export default function App() {
           searchQuery={searchQuery}
           selectedCode={selectedCode}
           showAllLines={showAllLines}
+          currentCycle={currentCycle}
+          hidePreviousCycles={hidePreviousCycles}
           onSelectCourse={handleToggleSelectCourse}
           scrollTargetCode={scrollTargetCode}
           onScrollHandled={handleScrollHandled}

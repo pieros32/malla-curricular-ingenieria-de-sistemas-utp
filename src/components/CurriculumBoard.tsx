@@ -10,6 +10,8 @@ interface CurriculumBoardProps {
   searchQuery: string;
   selectedCode: string | null;
   showAllLines: boolean;
+  currentCycle: number;
+  hidePreviousCycles: boolean;
   onSelectCourse: (code: string) => void;
   scrollTargetCode: string | null;
   onScrollHandled: () => void;
@@ -23,6 +25,8 @@ export function CurriculumBoard({
   searchQuery,
   selectedCode,
   showAllLines,
+  currentCycle,
+  hidePreviousCycles,
   onSelectCourse,
   scrollTargetCode,
   onScrollHandled,
@@ -121,7 +125,7 @@ export function CurriculumBoard({
   useLayoutEffect(() => {
     const raf = requestAnimationFrame(computePaths);
     return () => cancelAnimationFrame(raf);
-  }, [computePaths, activeFilter, searchQuery]);
+  }, [computePaths, activeFilter, searchQuery, currentCycle, hidePreviousCycles]);
 
   useEffect(() => {
     const handleResize = () => requestAnimationFrame(computePaths);
@@ -155,6 +159,9 @@ export function CurriculumBoard({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const cycles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const visibleCycles = hidePreviousCycles
+    ? cycles.filter((c) => c >= currentCycle)
+    : cycles;
 
   return (
     <div className="relative flex-1 bg-light-surface-container-low border border-light-outline-variant rounded-[12px] overflow-hidden">
@@ -253,12 +260,12 @@ export function CurriculumBoard({
             </g>
           </svg>
 
-          {/* 10 Cycle Columns */}
+          {/* Cycle Columns */}
           <div
             id="cycles-grid"
             className="grid grid-flow-col auto-cols-[220px] gap-6 relative z-20 items-start"
           >
-            {cycles.map((cycle) => {
+            {visibleCycles.map((cycle) => {
               const cycleCourses = courses.filter((c) => c.cycle === cycle);
               const totalCredits = cycleCourses.reduce(
                 (acc, c) => acc + (parseFloat(c.credits) || 0),
@@ -266,6 +273,7 @@ export function CurriculumBoard({
               );
               const creditsLabel =
                 totalCredits > 0 ? `${Math.round(totalCredits * 10) / 10} cr.` : '';
+              const isCurrentCycle = cycle === currentCycle;
 
               return (
                 <section
@@ -281,6 +289,11 @@ export function CurriculumBoard({
                       <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm tabular-nums">
                         {cycleCourses.length}
                       </span>
+                      {isCurrentCycle && (
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                          Actual
+                        </span>
+                      )}
                     </div>
                     <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                       {creditsLabel}

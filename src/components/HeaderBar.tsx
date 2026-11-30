@@ -1,4 +1,4 @@
-import { Network, RotateCcw, Search, Waypoints } from 'lucide-react';
+import { Eye, EyeOff, Network, RotateCcw, Search, Waypoints } from 'lucide-react';
 import { FILTER_OPTIONS } from '../data/courses';
 import type { Course, FilterValue } from '../types/curriculum';
 
@@ -10,6 +10,10 @@ interface HeaderBarProps {
   onSearchChange: (query: string) => void;
   showAllLines: boolean;
   onToggleLines: () => void;
+  currentCycle: number;
+  onCurrentCycleChange: (cycle: number) => void;
+  hidePreviousCycles: boolean;
+  onToggleHidePreviousCycles: () => void;
   hasCustomEdits: boolean;
   onResetStatuses: () => void;
 }
@@ -22,6 +26,10 @@ export function HeaderBar({
   onSearchChange,
   showAllLines,
   onToggleLines,
+  currentCycle,
+  onCurrentCycleChange,
+  hidePreviousCycles,
+  onToggleHidePreviousCycles,
   hasCustomEdits,
   onResetStatuses,
 }: HeaderBarProps) {
@@ -125,7 +133,7 @@ export function HeaderBar({
             })}
           </div>
 
-          {/* Search + Connection Mode + Reset */}
+          {/* Search + Cycle Visibility + Connection Mode + Reset */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
               <Search
@@ -141,6 +149,53 @@ export function HeaderBar({
                 className="pl-9 pr-3 py-1.5 w-56 rounded-[6px] bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
             </div>
+
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-light-surface-container-low border border-light-outline-variant">
+              <label
+                htmlFor="current-cycle-select"
+                className="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap"
+              >
+                Ciclo actual:
+              </label>
+              <select
+                id="current-cycle-select"
+                value={currentCycle}
+                onChange={(e) => onCurrentCycleChange(Number(e.target.value))}
+                aria-label="Seleccionar ciclo actual"
+                className="bg-transparent font-label text-label-lg text-light-on-surface focus:outline-none cursor-pointer"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => (
+                  <option key={c} value={c}>
+                    Ciclo {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              aria-pressed={hidePreviousCycles}
+              onClick={onToggleHidePreviousCycles}
+              title={
+                hidePreviousCycles
+                  ? `Mostrando desde Ciclo ${currentCycle} en adelante`
+                  : `Ocultar ciclos anteriores al Ciclo ${currentCycle}`
+              }
+              className={
+                hidePreviousCycles
+                  ? 'inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-light-primary-container text-light-on-primary-container border border-light-primary/30 font-label text-label-lg transition-colors duration-150 hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary'
+                  : 'inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-150 hover:bg-light-surface-container-low whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary'
+              }
+            >
+              {hidePreviousCycles ? (
+                <EyeOff className="w-[16px] h-[16px]" aria-hidden="true" />
+              ) : (
+                <Eye className="w-[16px] h-[16px]" aria-hidden="true" />
+              )}
+              <span>
+                {hidePreviousCycles ? `Desde Ciclo ${currentCycle}` : 'Ocultar anteriores'}
+              </span>
+            </button>
 
             <button
               type="button"
