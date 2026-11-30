@@ -159,9 +159,10 @@ export function CurriculumBoard({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const cycles = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  const visibleCycles = hidePreviousCycles
-    ? cycles.filter((c) => c >= currentCycle)
-    : cycles;
+  const visibleCycles = [
+    ...(hidePreviousCycles ? cycles.filter((c) => c >= currentCycle) : cycles),
+    0, // 0 represents the dedicated "Electivos" category column
+  ];
 
   return (
     <div className="relative flex-1 bg-light-surface-container-low border border-light-outline-variant rounded-[12px] overflow-hidden">
@@ -266,25 +267,29 @@ export function CurriculumBoard({
             className="grid grid-flow-col auto-cols-[220px] gap-6 relative z-20 items-start"
           >
             {visibleCycles.map((cycle) => {
-              const cycleCourses = courses.filter((c) => c.cycle === cycle);
+              const isElectiveColumn = cycle === 0;
+              const cycleCourses = isElectiveColumn
+                ? courses.filter((c) => c.type === 'E' || c.cycle === 0)
+                : courses.filter((c) => c.cycle === cycle && c.type !== 'E');
               const totalCredits = cycleCourses.reduce(
                 (acc, c) => acc + (parseFloat(c.credits) || 0),
                 0
               );
               const creditsLabel =
                 totalCredits > 0 ? `${Math.round(totalCredits * 10) / 10} cr.` : '';
-              const isCurrentCycle = cycle === currentCycle;
+              const isCurrentCycle = !isElectiveColumn && cycle === currentCycle;
+              const columnLabel = isElectiveColumn ? 'Electivos' : `Ciclo ${cycle}`;
 
               return (
                 <section
                   key={cycle}
                   className="flex flex-col gap-2"
-                  aria-label={`Ciclo ${cycle}`}
+                  aria-label={columnLabel}
                 >
                   <div className="flex items-center justify-between px-1 pb-1 border-b border-light-outline-variant">
                     <div className="flex items-center gap-1.5">
                       <h2 className="font-headline text-headline-md text-light-on-surface">
-                        Ciclo {cycle}
+                        {columnLabel}
                       </h2>
                       <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm tabular-nums">
                         {cycleCourses.length}
@@ -304,7 +309,11 @@ export function CurriculumBoard({
                     {cycleCourses.map((course) => {
                       const meta = STATUS_META[course.status] || STATUS_META.PENDIENTE;
                       const matchesFilter =
-                        activeFilter === 'ALL' || course.status === activeFilter;
+                        activeFilter === 'ALL'
+                          ? true
+                          : activeFilter === 'ELECTIVO'
+                            ? course.type === 'E'
+                            : course.status === activeFilter;
                       const matchesSearch =
                         !normalizedQuery ||
                         course.name.toLowerCase().includes(normalizedQuery) ||

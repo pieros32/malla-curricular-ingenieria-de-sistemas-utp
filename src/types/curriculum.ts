@@ -5,7 +5,7 @@ export type CourseStatus =
   | 'CONVALIDADO'
   | 'PENDIENTE';
 
-export type FilterValue = 'ALL' | CourseStatus;
+export type FilterValue = 'ALL' | CourseStatus | 'ELECTIVO';
 
 export type CourseType = 'O' | 'E';
 

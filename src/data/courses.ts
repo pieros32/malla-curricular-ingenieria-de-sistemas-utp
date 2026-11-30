@@ -10,6 +10,11 @@ export const CODE_ALIASES: Record<string, string> = {
   '100000S146': '100000S146',
   '100000SI46': '100000S146',
   '10000010N6_ID': '10000010N6',
+  '100000N10I': '100000N101',
+  '100000I60N': '100000160N',
+  '100000N21I': '100000N211',
+  '100000164M': '100000I64M',
+  '100000R107': '100000RI07',
 };
 
 export function normCode(c: string): string {
@@ -39,6 +44,7 @@ export const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: 'DESAPROBADO', label: 'Desaprobado' },
   { value: 'CONVALIDADO', label: 'Convalidado' },
   { value: 'PENDIENTE', label: 'Pendiente' },
+  { value: 'ELECTIVO', label: 'Electivos' },
 ];
 
 export const STATUS_META: Record<CourseStatus, StatusMeta> = {
@@ -157,8 +163,9 @@ export const INITIAL_COURSES: Course[] = [
   { code: '100000N111', name: 'Formación para la Empleabilidad', cycle: 10, hours: '3', credits: '3', type: 'O', prereqs: ['100000H01C'], status: 'PENDIENTE' },
   { code: '100000N251', name: 'Ética Profesional', cycle: 10, hours: '2', credits: '2', type: 'O', prereqs: ['100000S182'], status: 'PENDIENTE' },
   { code: '100000S195', name: 'Taller de Investigación - Sistemas', cycle: 10, hours: '4', credits: '-', type: 'O', prereqs: ['100000S182'], status: 'PENDIENTE' },
-  { code: '100000ZZ28', name: 'Elementary Business English', cycle: 10, hours: '-', credits: '-', type: 'E', prereqs: ['100000N101'], status: 'PENDIENTE' },
-  { code: '100000164M', name: 'Calidad de Software', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000160N'], status: 'PENDIENTE' },
-  { code: '100000R107', name: 'Contabilidad General', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000N211'], status: 'PENDIENTE' },
-  { code: '100000CN47', name: 'Formación Prof. Discapacidad e Inclusión', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000N07C'], status: 'PENDIENTE' },
+  // ELECTIVOS
+  { code: '100000ZZ28', name: 'Elementary Business English', cycle: 0, hours: '4', credits: '4', type: 'E', prereqs: ['100000N10I'], status: 'PENDIENTE' },
+  { code: '100000I64M', name: 'Calidad de Software', cycle: 0, hours: '3', credits: '3', type: 'E', prereqs: ['100000I60N'], status: 'PENDIENTE' },
+  { code: '100000RI07', name: 'Contabilidad General', cycle: 0, hours: '3', credits: '3', type: 'E', prereqs: ['100000N21I'], status: 'PENDIENTE' },
+  { code: '100000CN47', name: 'Formación Profesional con Enfoque en Discapacidad e Inclusión', cycle: 0, hours: '3', credits: '3', type: 'E', prereqs: ['100000N07C'], status: 'PENDIENTE' },
 ];

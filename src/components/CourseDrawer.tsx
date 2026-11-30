@@ -44,7 +44,7 @@ export function CourseDrawer({
             {course.name}
           </h2>
           <p className="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums">
-            Ciclo {course.cycle} · {course.credits} cr. · {course.hours} h/sem · {tipoStr}
+            {course.type === 'E' || course.cycle === 0 ? 'Categoría Electivos' : `Ciclo ${course.cycle}`} · {course.credits} cr. · {course.hours} h/sem · {tipoStr}
           </p>
         </div>
         <button

@@ -29,13 +29,13 @@ function loadSavedStatuses(): Record<string, CourseStatus> {
 
 function inferCurrentCycle(courses: Course[]): number {
   const inProgressCycles = courses
-    .filter((c) => c.status === 'EN CURSO')
+    .filter((c) => c.status === 'EN CURSO' && c.cycle > 0)
     .map((c) => c.cycle);
   if (inProgressCycles.length > 0) {
     return Math.min(...inProgressCycles);
   }
   const pendingCycles = courses
-    .filter((c) => c.status === 'PENDIENTE' || c.status === 'DESAPROBADO')
+    .filter((c) => (c.status === 'PENDIENTE' || c.status === 'DESAPROBADO') && c.cycle > 0)
     .map((c) => c.cycle);
   if (pendingCycles.length > 0) {
     return Math.min(...pendingCycles);
@@ -228,6 +228,7 @@ export default function App() {
           <CyclePlannerPage
             courses={courses}
             courseMap={courseMap}
+            unlocksMap={unlocksMap}
             onInspectCourse={(code) => setSelectedCode(code)}
           />
         )}
