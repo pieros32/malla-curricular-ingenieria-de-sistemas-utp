@@ -1,0 +1,6 @@
+{
+  "name": "Malla Curricular — Ing. de Sistemas e Informática (UTP)",
+  "description": "Malla curricular interactiva de Ingeniería de Sistemas e Informática (UTP, Plan SIST26P3A) del ciclo 1 al 10 con grafo de prerrequisitos y seguimiento de estado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

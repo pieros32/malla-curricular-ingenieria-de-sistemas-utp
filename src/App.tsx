@@ -1,0 +1,163 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CourseDrawer } from './components/CourseDrawer';
+import { CurriculumBoard } from './components/CurriculumBoard';
+import { HeaderBar } from './components/HeaderBar';
+import { LegendStrip } from './components/LegendStrip';
+import { INITIAL_COURSES, normCode } from './data/courses';
+import type { Course, CourseStatus, FilterValue } from './types/curriculum';
+
+const STORAGE_KEY = 'utp_malla_sist26p3a_statuses_v1';
+
+function loadSavedStatuses(): Record<string, CourseStatus> {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export default function App() {
+  const [statusOverrides, setStatusOverrides] = useState<Record<string, CourseStatus>>(() =>
+    loadSavedStatuses()
+  );
+  const [activeFilter, setActiveFilter] = useState<FilterValue>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [showAllLines, setShowAllLines] = useState(false);
+  const [scrollTargetCode, setScrollTargetCode] = useState<string | null>(null);
+
+  const courses: Course[] = useMemo(() => {
+    return INITIAL_COURSES.map((c) => ({
+      ...c,
+      status: statusOverrides[c.code] || c.status,
+    }));
+  }, [statusOverrides]);
+
+  const { courseMap, unlocksMap } = useMemo(() => {
+    const cMap = new Map<string, Course>();
+    const uMap = new Map<string, string[]>();
+
+    courses.forEach((c) => {
+      cMap.set(c.code, c);
+      uMap.set(c.code, []);
+    });
+
+    courses.forEach((c) => {
+      c.prereqs.forEach((p) => {
+        const np = normCode(p);
+        const list = uMap.get(np);
+        if (list) {
+          list.push(c.code);
+        }
+      });
+    });
+
+    return { courseMap: cMap, unlocksMap: uMap };
+  }, [courses]);
+
+  const hasCustomEdits = Object.keys(statusOverrides).length > 0;
+
+  useEffect(() => {
+    try {
+      if (Object.keys(statusOverrides).length === 0) {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(statusOverrides));
+      }
+    } catch {
+      // Ignore storage quota or private mode failures
+    }
+  }, [statusOverrides]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && selectedCode) {
+        setSelectedCode(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedCode]);
+
+  const handleToggleSelectCourse = useCallback((code: string) => {
+    setSelectedCode((prev) => (prev === code ? null : code));
+  }, []);
+
+  const handleNavigateCourse = useCallback((code: string) => {
+    setSelectedCode(code);
+    setScrollTargetCode(code);
+  }, []);
+
+  const handleStatusChange = useCallback((code: string, newStatus: CourseStatus) => {
+    const defaultCourse = INITIAL_COURSES.find((c) => c.code === code);
+    setStatusOverrides((prev) => {
+      const next = { ...prev };
+      if (defaultCourse && defaultCourse.status === newStatus) {
+        delete next[code];
+      } else {
+        next[code] = newStatus;
+      }
+      return next;
+    });
+  }, []);
+
+  const handleResetStatuses = useCallback(() => {
+    setStatusOverrides({});
+  }, []);
+
+  const handleScrollHandled = useCallback(() => {
+    setScrollTargetCode(null);
+  }, []);
+
+  const selectedCourse = selectedCode ? courseMap.get(selectedCode) || null : null;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      <HeaderBar
+        courses={courses}
+        activeFilter={activeFilter}
+        onFilterChange={setActiveFilter}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        showAllLines={showAllLines}
+        onToggleLines={() => setShowAllLines((prev) => !prev)}
+        hasCustomEdits={hasCustomEdits}
+        onResetStatuses={handleResetStatuses}
+      />
+
+      <main className="flex-1 flex flex-col relative max-w-[1680px] w-full mx-auto px-5 py-4 gap-3">
+        <LegendStrip onSelectCourse={handleNavigateCourse} />
+
+        <CurriculumBoard
+          courses={courses}
+          courseMap={courseMap}
+          unlocksMap={unlocksMap}
+          activeFilter={activeFilter}
+          searchQuery={searchQuery}
+          selectedCode={selectedCode}
+          showAllLines={showAllLines}
+          onSelectCourse={handleToggleSelectCourse}
+          scrollTargetCode={scrollTargetCode}
+          onScrollHandled={handleScrollHandled}
+        />
+      </main>
+
+      <CourseDrawer
+        course={selectedCourse}
+        courseMap={courseMap}
+        unlocksMap={unlocksMap}
+        onClose={() => setSelectedCode(null)}
+        onStatusChange={handleStatusChange}
+        onNavigateCourse={handleNavigateCourse}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,868 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malla Curricular — Ing. de Sistemas e Informática (UTP)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="24e9176f09782c34===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'in-progress': '#B45309',
+        'on-in-progress': '#FFFFFF',
+        'in-progress-container': '#FEF3C7',
+        'on-in-progress-container': '#78350F',
+        'validated': '#0E7490',
+        'on-validated': '#FFFFFF',
+        'validated-container': '#CFFAFE',
+        'on-validated-container': '#164E63',
+        'pending': '#475569',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#F1F5F9',
+        'on-pending-container': '#334155',
+        'light-primary': '#00236F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#555D7E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0D8FF',
+        'light-on-secondary-container': '#111A37',
+        'light-tertiary': '#4B1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E1',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FA',
+        'light-surface-container': '#EEEDF4',
+        'light-surface-container-high': '#E9E7EF',
+        'light-surface-container-highest': '#E3E1E9',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#757682',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F1F0F7',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#BDC5EB',
+        'dark-on-secondary': '#262F4D',
+        'dark-secondary-container': '#3D4565',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#6E2C00',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121318',
+        'dark-on-background': '#E3E1E9',
+        'dark-surface': '#121318',
+        'dark-surface-dim': '#121318',
+        'dark-surface-bright': '#38393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#292A2F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E3E1E9',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E3E1E9',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    /* Custom scrollbar for horizontal 10-cycle board */
+    .board-scroll::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+    .board-scroll::-webkit-scrollbar-track {
+      background: #EEEDF4;
+      border-radius: 9999px;
+    }
+    .board-scroll::-webkit-scrollbar-thumb {
+      background: #C5C5D3;
+      border-radius: 9999px;
+    }
+    .board-scroll::-webkit-scrollbar-thumb:hover {
+      background: #757682;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header & Summary Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-lg">
+      <div class="max-w-[1680px] mx-auto flex flex-col gap-gutter-md">
+
+        <!-- Row 1: Title + Student Info + Progress Metrics -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+          <div class="flex items-start sm:items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_tree</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+                Malla Curricular — Ing. de Sistemas e Informática
+              </h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Universidad Tecnológica del Perú (UTP) · Plan SIST26P3A · Piero Rodrigo Suarez Chilca
+              </p>
+            </div>
+          </div>
+
+          <!-- Progress Metrics -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" id="metrics-bar">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Avance</p>
+                <p id="metric-percent" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">0%</p>
+              </div>
+              <div class="w-24 h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                <div id="metric-progress-bar" class="h-full bg-light-primary rounded-full transition-colors duration-state-change" style="width: 0%"></div>
+              </div>
+            </article>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT px-gutter-md py-gutter-sm">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-0.5 rounded-full tabular-nums">
+                <span id="count-aprobado">0</span> Aprobados
+              </span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-in-progress-container bg-in-progress-container px-gutter-sm py-0.5 rounded-full tabular-nums">
+                <span id="count-encurso">0</span> En curso
+              </span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-error-container bg-light-error-container px-gutter-sm py-0.5 rounded-full tabular-nums">
+                <span id="count-desaprobado">0</span> Desaprobados
+              </span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-pending-container bg-pending-container px-gutter-sm py-0.5 rounded-full tabular-nums">
+                <span id="count-pendiente">0</span> Pendientes
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Filters, Search & Connection Controls -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+          <!-- Status Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtrar por estado">
+            <button data-filter="ALL" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Todos</span>
+            </button>
+            <button data-filter="APROBADO" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Aprobado</span>
+            </button>
+            <button data-filter="EN CURSO" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">En curso</span>
+            </button>
+            <button data-filter="DESAPROBADO" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Desaprobado</span>
+            </button>
+            <button data-filter="CONVALIDADO" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Convalidado</span>
+            </button>
+            <button data-filter="PENDIENTE" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg">Pendiente</span>
+            </button>
+          </div>
+
+          <!-- Search + Connection Mode -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Buscar curso o código..." class="pl-9 pr-3 py-1.5 w-56 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <button id="toggle-all-lines" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span data-design-text-token="label-lg" id="toggle-lines-label">Solo al seleccionar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: 10-Cycle Board + Optional Detail Drawer -->
+    <main class="flex-1 flex flex-col relative max-w-[1680px] w-full mx-auto px-page-margin py-gutter-lg gap-gutter-md">
+
+      <!-- Nivelación Compact Strip + Connection Legend -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT px-gutter-md py-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Nivelación:</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-validated-container text-on-validated-container font-body text-body-sm">
+            <span class="font-mono text-mono-sm">100000X101</span> Redacción · Convalidado
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-sm bg-validated-container text-on-validated-container font-body text-body-sm">
+            <span class="font-mono text-mono-sm">100000X104</span> Matemática Ing. · Convalidado
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm text-light-on-surface-variant">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm border-2 border-light-primary bg-light-primary-container inline-block"></span>
+            Prerrequisito
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm border-2 border-success bg-success-container inline-block"></span>
+            Desbloquea
+          </span>
+          <span class="text-light-on-surface-variant">Haz clic en un curso para ver sus conexiones</span>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable 10-Cycle Grid with SVG Overlay -->
+      <div class="relative flex-1 bg-light-surface-container-low border border-light-outline-variant rounded-md overflow-hidden">
+        <div id="board-viewport" class="board-scroll overflow-x-auto overflow-y-visible p-gutter-lg relative">
+          <div id="board-canvas" class="relative inline-block min-w-full">
+            <!-- SVG Connections Layer -->
+            <svg id="connections-svg" class="absolute inset-0 pointer-events-none z-10" aria-hidden="true">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#757682"></path>
+                </marker>
+                <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#00236F"></path>
+                </marker>
+                <marker id="arrow-unlock" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"></path>
+                </marker>
+              </defs>
+              <g id="svg-paths"></g>
+            </svg>
+
+            <!-- 10 Cycle Columns -->
+            <div id="cycles-grid" class="grid grid-flow-col auto-cols-[220px] gap-gutter-xl relative z-20 items-start">
+              <!-- Rendered dynamically via inline script -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Course Detail & Status Editor Drawer (Hidden until course selected) -->
+    <aside id="course-drawer" class="hidden fixed right-gutter-lg bottom-gutter-lg z-40 w-[360px] max-w-[calc(100vw-32px)] bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-lg" aria-label="Detalle del curso">
+      <div class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+        <div>
+          <span id="drawer-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-primary-container px-gutter-sm py-0.5 rounded-sm inline-block mb-gutter-xs">100000150N</span>
+          <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-snug">Taller de Programación</h2>
+          <p id="drawer-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs tabular-nums">Ciclo 3 · 3 créditos · 4 h/sem · Obligatorio</p>
+        </div>
+        <button id="drawer-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar detalle" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container hover:text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Status Switcher -->
+      <div class="mb-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs">Estado del curso</p>
+        <div id="drawer-status-buttons" class="flex flex-wrap gap-gutter-xs">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Prerequisites -->
+      <div class="mb-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs">Prerrequisitos</p>
+        <div id="drawer-prereqs" class="flex flex-wrap gap-gutter-xs"></div>
+      </div>
+
+      <!-- Unlocks -->
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase mb-gutter-xs">Desbloquea</p>
+        <div id="drawer-unlocks" class="flex flex-wrap gap-gutter-xs"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      // Normalized code helper for OCR variations in UTP PDF
+      const CODE_ALIASES = {
+        '10000010N2': '100000I0N2',
+        '10000010N3': '100000I0N3',
+        '10000010N6': '100000I0N6',
+        '10000010N6_ALT': '10000010N6',
+        '100000S158': '100000S158',
+        '100000SI58': '100000S158',
+        '100000S146': '100000S146',
+        '100000SI46': '100000S146',
+        '10000010N6_ID': '10000010N6'
+      };
+
+      function normCode(c) {
+        if (!c) return '';
+        const clean = c.trim().toUpperCase();
+        if (clean === '100000I0N6') return '10000010N6';
+        return CODE_ALIASES[clean] || clean;
+      }
+
+      const COURSES = [
+        // CICLO 1
+        { code: '100000I0N2', name: 'Matemática I', cycle: 1, hours: '-', credits: '-', type: 'O', prereqs: ['100000X104'], status: 'APROBADO' },
+        { code: '100000107N', name: 'Principios de Algoritmos', cycle: 1, hours: '2', credits: '2', type: 'O', prereqs: [], status: 'APROBADO' },
+        { code: '100000N091', name: 'Individuo y Medio Ambiente', cycle: 1, hours: '2', credits: '2', type: 'O', prereqs: [], status: 'APROBADO' },
+        { code: '100000VU01', name: 'Introducción a la Vida Universitaria', cycle: 1, hours: '2', credits: '2', type: 'O', prereqs: [], status: 'APROBADO' },
+        { code: '100000N031', name: 'Inglés I', cycle: 1, hours: '3', credits: '3', type: 'O', prereqs: [], status: 'APROBADO' },
+        { code: '100000N011', name: 'Comprensión y Redacción de Textos I', cycle: 1, hours: '-', credits: '-', type: 'O', prereqs: ['100000X101'], status: 'APROBADO' },
+
+        // CICLO 2
+        { code: '100000N061', name: 'Problemas y Desafíos en el Perú Actual', cycle: 2, hours: '3', credits: '3', type: 'O', prereqs: ['100000N091', '100000N011'], status: 'APROBADO' },
+        { code: '100000113N', name: 'Estadística Descriptiva y Probabilidades', cycle: 2, hours: '3', credits: '3', type: 'O', prereqs: ['100000I0N2'], status: 'APROBADO' },
+        { code: '100000I0N3', name: 'Matemática II', cycle: 2, hours: '4', credits: '-', type: 'O', prereqs: ['100000I0N2'], status: 'CONVALIDADO' },
+        { code: '100000SI13', name: 'Matemática Discreta', cycle: 2, hours: '2', credits: '2', type: 'O', prereqs: ['100000I0N2'], status: 'APROBADO' },
+        { code: '100000N051', name: 'Inglés II', cycle: 2, hours: '3', credits: '3', type: 'O', prereqs: ['100000N031'], status: 'CONVALIDADO' },
+        { code: '100000A16E', name: 'Comprensión y Redacción de Textos II', cycle: 2, hours: '-', credits: '-', type: 'O', prereqs: ['100000N011'], status: 'APROBADO' },
+        { code: '100000T150', name: 'Introducción a las TIC', cycle: 2, hours: '3', credits: '2', type: 'O', prereqs: ['100000VU01'], status: 'APROBADO' },
+
+        // CICLO 3
+        { code: '10000010N6', name: 'Cálculo I', cycle: 3, hours: '4', credits: '-', type: 'O', prereqs: ['100000I0N3'], status: 'APROBADO' },
+        { code: '100000F112', name: 'Laboratorio de Mecánica Clásica', cycle: 3, hours: '0.44', credits: '0.22', type: 'O', prereqs: ['100000I0N3'], status: 'APROBADO' },
+        { code: '100000F111', name: 'Mecánica Clásica', cycle: 3, hours: '4.56', credits: '3.78', type: 'O', prereqs: ['100000I0N3'], status: 'APROBADO' },
+        { code: '100000117N', name: 'Estadística Inferencial', cycle: 3, hours: '4', credits: '4', type: 'O', prereqs: ['100000113N'], status: 'APROBADO' },
+        { code: '100000N081', name: 'Inglés III', cycle: 3, hours: '3', credits: '3', type: 'O', prereqs: ['100000N051'], status: 'CONVALIDADO' },
+        { code: '100000N07C', name: 'Ciudadanía y Reflexión Ética', cycle: 3, hours: '3', credits: '3', type: 'O', prereqs: ['100000N091', '100000N011'], status: 'APROBADO' },
+        { code: '100000150N', name: 'Taller de Programación', cycle: 3, hours: '4', credits: '3', type: 'O', prereqs: ['100000T150', '100000107N'], status: 'APROBADO' },
+
+        // CICLO 4
+        { code: '10000011N0', name: 'Cálculo II', cycle: 4, hours: '2', credits: '2', type: 'O', prereqs: ['10000010N6'], status: 'EN CURSO' },
+        { code: '100000F212', name: 'Lab. Fundamentos de Electromagnetismo', cycle: 4, hours: '0.44', credits: '0.22', type: 'O', prereqs: ['100000F112', '100000F111', '10000010N6'], status: 'APROBADO' },
+        { code: '100000F211', name: 'Fundamentos de Electromagnetismo', cycle: 4, hours: '4.56', credits: '3.78', type: 'O', prereqs: ['100000F112', '100000F111', '10000010N6'], status: 'APROBADO' },
+        { code: '100000SI35', name: 'Análisis y Diseño de Algoritmos', cycle: 4, hours: '-', credits: '3', type: 'O', prereqs: ['100000SI13', '100000150N'], status: 'APROBADO' },
+        { code: '100000N02C', name: 'Investigación Académica', cycle: 4, hours: '4', credits: '-', type: 'O', prereqs: ['100000N091'], status: 'PENDIENTE' },
+        { code: '100000N101', name: 'Inglés IV', cycle: 4, hours: '3', credits: '3', type: 'O', prereqs: ['100000N081'], status: 'PENDIENTE' },
+        { code: '100000155N', name: 'Programación Orientada a Objetos', cycle: 4, hours: '4', credits: '3', type: 'O', prereqs: ['100000150N'], status: 'APROBADO' },
+        { code: '100000152N', name: 'Base de Datos', cycle: 4, hours: '-', credits: '3', type: 'O', prereqs: ['100000150N'], status: 'APROBADO' },
+
+        // CICLO 5
+        { code: '100000104N', name: 'Herramientas Informáticas Toma de Decisiones', cycle: 5, hours: '2', credits: '2', type: 'O', prereqs: [], status: 'APROBADO' },
+        { code: '100000S147', name: 'Diseño de Patrones', cycle: 5, hours: '3', credits: '2', type: 'O', prereqs: ['100000152N', '100000155N'], status: 'APROBADO' },
+        { code: '100000S146', name: 'Base de Datos II', cycle: 5, hours: '4', credits: '-', type: 'O', prereqs: ['100000152N'], status: 'APROBADO' },
+        { code: '100000141N', name: 'Redes y Comunicación de Datos I', cycle: 5, hours: '4', credits: '-', type: 'O', prereqs: ['100000155N'], status: 'APROBADO' },
+        { code: '100000157N', name: 'Taller de Programación Web', cycle: 5, hours: '3', credits: '2', type: 'O', prereqs: ['100000152N'], status: 'APROBADO' },
+        { code: '100000156N', name: 'Sistemas Operativos', cycle: 5, hours: '4', credits: '3', type: 'O', prereqs: ['100000152N'], status: 'APROBADO' },
+        { code: '100000153N', name: 'Algoritmos y Estructuras de Datos', cycle: 5, hours: '4', credits: '3', type: 'O', prereqs: ['100000SI35', '100000155N'], status: 'APROBADO' },
+
+        // CICLO 6
+        { code: '100000S158', name: 'Hojas de Estilo en Cascada Avanzado', cycle: 6, hours: '2', credits: '2', type: 'O', prereqs: ['100000157N'], status: 'EN CURSO' },
+        { code: '100000SI57', name: 'Marcos de Desarrollo Web', cycle: 6, hours: '4', credits: '3', type: 'O', prereqs: ['100000157N'], status: 'EN CURSO' },
+        { code: '100000SI56', name: 'JavaScript Avanzado', cycle: 6, hours: '4', credits: '3', type: 'O', prereqs: ['100000157N'], status: 'EN CURSO' },
+        { code: '100000133N', name: 'Gestión de Proyectos', cycle: 6, hours: '3', credits: '3', type: 'O', prereqs: ['100000104N'], status: 'EN CURSO' },
+        { code: '100000N211', name: 'Administración y Org. de Empresas', cycle: 6, hours: '3', credits: '3', type: 'O', prereqs: [], status: 'EN CURSO' },
+        { code: '100000160N', name: 'Análisis y Diseño de Sist. de Información', cycle: 6, hours: '4', credits: '4', type: 'O', prereqs: ['100000153N'], status: 'EN CURSO' },
+        { code: '100000158N', name: 'Curso Integrador I: Sistemas - Software', cycle: 6, hours: '-', credits: '3', type: 'O', prereqs: ['100000153N'], status: 'PENDIENTE' },
+
+        // CICLO 7
+        { code: '100000ST61', name: 'Desarrollo Web Integrado', cycle: 7, hours: '3', credits: '2', type: 'O', prereqs: ['100000S158', '100000SI57', '100000SI56'], status: 'PENDIENTE' },
+        { code: '100000145N', name: 'Seguridad Informática', cycle: 7, hours: '4', credits: '3', type: 'O', prereqs: ['100000141N'], status: 'PENDIENTE' },
+        { code: '100000S61T', name: 'Herramientas de Desarrollo', cycle: 7, hours: '4', credits: '3', type: 'O', prereqs: ['100000SI57', '100000SI56', '100000S158'], status: 'PENDIENTE' },
+        { code: '100000S169', name: 'Teoría de Sistemas', cycle: 7, hours: '3', credits: '3', type: 'O', prereqs: ['100000153N', '100000T150'], status: 'PENDIENTE' },
+        { code: '100000S168', name: 'Lenguajes de Programación', cycle: 7, hours: '2', credits: '2', type: 'O', prereqs: ['100000153N'], status: 'EN CURSO' },
+        { code: '100000SI67', name: 'Diseño de Productos y Servicios', cycle: 7, hours: '3', credits: '3', type: 'O', prereqs: ['100000N211'], status: 'PENDIENTE' },
+        { code: '100000SI66', name: 'Liderazgo y Gestión de Equipos', cycle: 7, hours: '4', credits: '3', type: 'O', prereqs: ['100000N211'], status: 'PENDIENTE' },
+
+        // CICLO 8
+        { code: '100000S73T', name: 'Herramientas de Prototipado', cycle: 8, hours: '4', credits: '3', type: 'O', prereqs: ['100000SI67'], status: 'PENDIENTE' },
+        { code: '100000S72T', name: 'Gestión del Servicio TI', cycle: 8, hours: '4', credits: '3', type: 'O', prereqs: ['100000160N'], status: 'PENDIENTE' },
+        { code: '100000S71T', name: 'Negociación y Narrativa', cycle: 8, hours: '2', credits: '2', type: 'O', prereqs: ['100000N211'], status: 'PENDIENTE' },
+        { code: '100000TD09', name: 'Innovación y Transformación Digital', cycle: 8, hours: '4', credits: '3', type: 'O', prereqs: ['100000160N'], status: 'PENDIENTE' },
+        { code: '100000H01C', name: 'Herramientas para la Comunicación Efectiva', cycle: 8, hours: '3', credits: '3', type: 'O', prereqs: ['100000158N'], status: 'PENDIENTE' },
+        { code: '100000S061', name: 'Diseño e Impl. de Arquitectura Empresarial', cycle: 8, hours: '-', credits: '3', type: 'O', prereqs: ['100000160N'], status: 'PENDIENTE' },
+        { code: '100000162N', name: 'Inteligencia de Negocios', cycle: 8, hours: '-', credits: '-', type: 'O', prereqs: ['100000S61T', '100000S146'], status: 'PENDIENTE' },
+
+        // CICLO 9
+        { code: '100000S187', name: 'Interacción Hombre Máquina', cycle: 9, hours: '3', credits: '3', type: 'O', prereqs: ['100000SI67', '100000160N'], status: 'PENDIENTE' },
+        { code: '100000S021', name: 'Gestión del Conocimiento', cycle: 9, hours: '3', credits: '2', type: 'O', prereqs: ['100000162N'], status: 'PENDIENTE' },
+        { code: '100000S071', name: 'Planeamiento Estratégico de las TICs', cycle: 9, hours: '4', credits: '-', type: 'O', prereqs: ['100000S061'], status: 'PENDIENTE' },
+        { code: '100000S186', name: 'Sistemas de Información Empresarial', cycle: 9, hours: '3', credits: '3', type: 'O', prereqs: ['100000160N', '100000N211'], status: 'PENDIENTE' },
+        { code: '100000S091', name: 'Curso Integrador II: Sistemas', cycle: 9, hours: '4', credits: '3', type: 'O', prereqs: ['100000162N', '100000S061', '100000158N'], status: 'PENDIENTE' },
+        { code: '100000S182', name: 'Formación para la Investigación - Sistemas', cycle: 9, hours: '-', credits: '-', type: 'O', prereqs: ['100000N02C', '100000158N', '100000A16E'], status: 'PENDIENTE' },
+
+        // CICLO 10
+        { code: '10000096SI', name: 'Herramientas de Desarrollo Prof. - TIC', cycle: 10, hours: '3', credits: '2', type: 'O', prereqs: ['100000TD09'], status: 'PENDIENTE' },
+        { code: '100000S197', name: 'Servicios Cloud', cycle: 10, hours: '4', credits: '3', type: 'O', prereqs: ['100000141N'], status: 'PENDIENTE' },
+        { code: '100000NI24', name: 'Ingeniería Económica', cycle: 10, hours: '3', credits: '3', type: 'O', prereqs: ['100000S186'], status: 'PENDIENTE' },
+        { code: '100000N111', name: 'Formación para la Empleabilidad', cycle: 10, hours: '3', credits: '3', type: 'O', prereqs: ['100000H01C'], status: 'PENDIENTE' },
+        { code: '100000N251', name: 'Ética Profesional', cycle: 10, hours: '2', credits: '2', type: 'O', prereqs: ['100000S182'], status: 'PENDIENTE' },
+        { code: '100000S195', name: 'Taller de Investigación - Sistemas', cycle: 10, hours: '4', credits: '-', type: 'O', prereqs: ['100000S182'], status: 'PENDIENTE' },
+        { code: '100000ZZ28', name: 'Elementary Business English', cycle: 10, hours: '-', credits: '-', type: 'E', prereqs: ['100000N101'], status: 'PENDIENTE' },
+        { code: '100000164M', name: 'Calidad de Software', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000160N'], status: 'PENDIENTE' },
+        { code: '100000R107', name: 'Contabilidad General', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000N211'], status: 'PENDIENTE' },
+        { code: '100000CN47', name: 'Formación Prof. Discapacidad e Inclusión', cycle: 10, hours: '3', credits: '3', type: 'E', prereqs: ['100000N07C'], status: 'PENDIENTE' }
+      ];
+
+      const STATUS_META = {
+        'APROBADO': {
+          label: 'Aprobado',
+          badgeBg: 'bg-success-container text-on-success-container',
+          cardBorder: 'border-success/40'
+        },
+        'EN CURSO': {
+          label: 'En curso',
+          badgeBg: 'bg-in-progress-container text-on-in-progress-container',
+          cardBorder: 'border-in-progress/50'
+        },
+        'DESAPROBADO': {
+          label: 'Desaprobado',
+          badgeBg: 'bg-light-error-container text-light-on-error-container',
+          cardBorder: 'border-light-error/50'
+        },
+        'CONVALIDADO': {
+          label: 'Convalidado',
+          badgeBg: 'bg-validated-container text-on-validated-container',
+          cardBorder: 'border-validated/40'
+        },
+        'PENDIENTE': {
+          label: 'Pendiente',
+          badgeBg: 'bg-pending-container text-on-pending-container',
+          cardBorder: 'border-light-outline-variant'
+        }
+      };
+
+      const courseMap = new Map();
+      const unlocksMap = new Map();
+      COURSES.forEach(c => {
+        courseMap.set(c.code, c);
+        unlocksMap.set(c.code, []);
+      });
+      COURSES.forEach(c => {
+        c.prereqs.forEach(p => {
+          const np = normCode(p);
+          if (unlocksMap.has(np)) {
+            unlocksMap.get(np).push(c.code);
+          }
+        });
+      });
+
+      let activeFilter = 'ALL';
+      let searchQuery = '';
+      let selectedCode = null;
+      let showAllLines = false;
+
+      const cyclesGrid = document.getElementById('cycles-grid');
+      const svgEl = document.getElementById('connections-svg');
+      const svgPaths = document.getElementById('svg-paths');
+      const boardCanvas = document.getElementById('board-canvas');
+      const drawer = document.getElementById('course-drawer');
+
+      function updateMetrics() {
+        const counts = { APROBADO: 0, 'EN CURSO': 0, DESAPROBADO: 0, CONVALIDADO: 0, PENDIENTE: 0 };
+        COURSES.forEach(c => { counts[c.status] = (counts[c.status] || 0) + 1; });
+        const completed = counts.APROBADO + counts.CONVALIDADO;
+        const pct = Math.round((completed / COURSES.length) * 100);
+
+        document.getElementById('metric-percent').textContent = pct + '%';
+        document.getElementById('metric-progress-bar').style.width = pct + '%';
+        document.getElementById('count-aprobado').textContent = completed;
+        document.getElementById('count-encurso').textContent = counts['EN CURSO'];
+        document.getElementById('count-desaprobado').textContent = counts.DESAPROBADO;
+        document.getElementById('count-pendiente').textContent = counts.PENDIENTE;
+      }
+
+      function getRelatedSets(focusCode) {
+        if (!focusCode) return null;
+        const prereqSet = new Set();
+        const unlockSet = new Set();
+        const c = courseMap.get(focusCode);
+        if (c) {
+          c.prereqs.forEach(p => prereqSet.add(normCode(p)));
+        }
+        (unlocksMap.get(focusCode) || []).forEach(u => unlockSet.add(u));
+        return { focus: focusCode, prereqSet, unlockSet };
+      }
+
+      function renderBoard() {
+        cyclesGrid.innerHTML = '';
+        const focusCode = selectedCode;
+        const related = getRelatedSets(focusCode);
+
+        for (let cycle = 1; cycle <= 10; cycle++) {
+          const cycleCourses = COURSES.filter(c => c.cycle === cycle);
+          const col = document.createElement('section');
+          col.className = 'flex flex-col gap-gutter-sm';
+          col.setAttribute('aria-label', 'Ciclo ' + cycle);
+
+          const totalCredits = cycleCourses.reduce((acc, c) => acc + (parseFloat(c.credits) || 0), 0);
+          const creditsLabel = totalCredits > 0 ? Math.round(totalCredits * 10) / 10 + ' cr.' : '';
+
+          const colHeader = document.createElement('div');
+          colHeader.className = 'flex items-center justify-between px-gutter-xs pb-gutter-xs border-b border-light-outline-variant';
+          colHeader.innerHTML = `
+            <div class="flex items-center gap-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Ciclo ${cycle}</h2>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm tabular-nums">${cycleCourses.length}</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${creditsLabel}</span>
+          `;
+          col.appendChild(colHeader);
+
+          const list = document.createElement('div');
+          list.className = 'flex flex-col gap-gutter-sm';
+
+          cycleCourses.forEach(course => {
+            const meta = STATUS_META[course.status] || STATUS_META.PENDIENTE;
+            const matchesFilter = activeFilter === 'ALL' || course.status === activeFilter;
+            const matchesSearch = !searchQuery ||
+              course.name.toLowerCase().includes(searchQuery) ||
+              course.code.toLowerCase().includes(searchQuery);
+
+            let dimClass = '';
+            let cardStateClass = `bg-light-surface-container-lowest border ${meta.cardBorder}`;
+
+            if (!matchesFilter || !matchesSearch) {
+              dimClass = 'opacity-25';
+            } else if (related) {
+              if (related.focus === course.code) {
+                cardStateClass = 'bg-light-surface-container-lowest border-2 border-light-primary ring-4 ring-light-primary/20';
+              } else if (related.prereqSet.has(course.code)) {
+                cardStateClass = 'bg-light-primary-container/25 border-2 border-light-primary ring-2 ring-light-primary/20';
+              } else if (related.unlockSet.has(course.code)) {
+                cardStateClass = 'bg-success-container/30 border-2 border-success ring-2 ring-success/20';
+              } else {
+                dimClass = 'opacity-35';
+              }
+            }
+
+            const card = document.createElement('div');
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('data-component-id', 'card-interactive-2');
+            card.setAttribute('data-component-type', 'card');
+            card.setAttribute('data-component-variant', 'interactive');
+            card.setAttribute('data-course-code', course.code);
+            card.className = `course-card ${cardStateClass} ${dimClass} rounded-DEFAULT p-gutter-md text-left cursor-pointer transition-colors duration-state-change hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary`;
+
+            const credText = course.credits !== '-' ? `${course.credits} cr.` : '— cr.';
+            const hrText = course.hours !== '-' ? `${course.hours}h` : '— h';
+            const electiveTag = course.type === 'E' ? '<span class="font-label text-label-sm text-light-primary bg-light-primary-container px-1.5 py-0.5 rounded-sm">Electivo</span>' : '';
+
+            card.innerHTML = `
+              <header class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${course.code}</span>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full ${meta.badgeBg} font-label text-label-sm whitespace-nowrap">${meta.label}</span>
+              </header>
+              <div>
+                <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface leading-snug mb-gutter-xs text-pretty">${course.name}</p>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">${credText} · ${hrText}</p>
+                  ${electiveTag}
+                </div>
+              </div>
+            `;
+
+            card.addEventListener('click', () => {
+              selectedCode = selectedCode === course.code ? null : course.code;
+              updateDrawer();
+              renderBoard();
+            });
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                selectedCode = selectedCode === course.code ? null : course.code;
+                updateDrawer();
+                renderBoard();
+              }
+            });
+            list.appendChild(card);
+          });
+
+          col.appendChild(list);
+          cyclesGrid.appendChild(col);
+        }
+
+        requestAnimationFrame(drawConnections);
+      }
+
+      function drawConnections() {
+        svgPaths.innerHTML = '';
+        const boardRect = boardCanvas.getBoundingClientRect();
+        svgEl.setAttribute('width', boardCanvas.scrollWidth);
+        svgEl.setAttribute('height', boardCanvas.scrollHeight);
+
+        const focusCode = selectedCode;
+        const related = getRelatedSets(focusCode);
+
+        const cardEls = new Map();
+        document.querySelectorAll('.course-card').forEach(el => {
+          cardEls.set(el.getAttribute('data-course-code'), el);
+        });
+
+        COURSES.forEach(course => {
+          const targetEl = cardEls.get(course.code);
+          if (!targetEl) return;
+
+          course.prereqs.forEach(rawPrereq => {
+            const pCode = normCode(rawPrereq);
+            const sourceEl = cardEls.get(pCode);
+            if (!sourceEl) return;
+
+            const isIncomingToFocus = related && related.focus === course.code;
+            const isOutgoingFromFocus = related && related.focus === pCode;
+            const isHighlighted = isIncomingToFocus || isOutgoingFromFocus;
+
+            if (!showAllLines && !isHighlighted) return;
+
+            const sRect = sourceEl.getBoundingClientRect();
+            const tRect = targetEl.getBoundingClientRect();
+
+            const x1 = sRect.right - boardRect.left;
+            const y1 = sRect.top + sRect.height / 2 - boardRect.top;
+            const x2 = tRect.left - boardRect.left;
+            const y2 = tRect.top + tRect.height / 2 - boardRect.top;
+
+            const dx = Math.max(36, Math.abs(x2 - x1) * 0.45);
+            const pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathD);
+            path.setAttribute('fill', 'none');
+
+            if (isIncomingToFocus) {
+              path.setAttribute('stroke', '#00236F');
+              path.setAttribute('stroke-width', '2.5');
+              path.setAttribute('stroke-opacity', '0.95');
+              path.setAttribute('marker-end', 'url(#arrow-prereq)');
+            } else if (isOutgoingFromFocus) {
+              path.setAttribute('stroke', '#15803D');
+              path.setAttribute('stroke-width', '2.5');
+              path.setAttribute('stroke-opacity', '0.95');
+              path.setAttribute('marker-end', 'url(#arrow-unlock)');
+            } else {
+              path.setAttribute('stroke', '#C5C5D3');
+              path.setAttribute('stroke-width', '1.25');
+              path.setAttribute('stroke-opacity', related ? '0.18' : '0.65');
+              path.setAttribute('marker-end', 'url(#arrow-muted)');
+            }
+
+            svgPaths.appendChild(path);
+          });
+        });
+      }
+
+      function updateDrawer() {
+        if (!selectedCode) {
+          drawer.classList.add('hidden');
+          return;
+        }
+        const course = courseMap.get(selectedCode);
+        if (!course) return;
+
+        drawer.classList.remove('hidden');
+        document.getElementById('drawer-code').textContent = course.code;
+        document.getElementById('drawer-title').textContent = course.name;
+        const tipoStr = course.type === 'E' ? 'Electivo' : 'Obligatorio';
+        document.getElementById('drawer-meta').textContent =
+          `Ciclo ${course.cycle} · ${course.credits} cr. · ${course.hours} h/sem · ${tipoStr}`;
+
+        // Status buttons
+        const statusWrap = document.getElementById('drawer-status-buttons');
+        statusWrap.innerHTML = '';
+        ['APROBADO', 'EN CURSO', 'DESAPROBADO', 'CONVALIDADO', 'PENDIENTE'].forEach(st => {
+          const meta = STATUS_META[st];
+          const isActive = course.status === st;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? `px-gutter-sm py-1 rounded-full font-label text-label-sm ${meta.badgeBg} ring-2 ring-light-primary`
+            : 'px-gutter-sm py-1 rounded-full font-label text-label-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container';
+          btn.textContent = meta.label;
+          btn.addEventListener('click', () => {
+            course.status = st;
+            updateMetrics();
+            updateDrawer();
+            renderBoard();
+          });
+          statusWrap.appendChild(btn);
+        });
+
+        // Prereqs
+        const prereqWrap = document.getElementById('drawer-prereqs');
+        prereqWrap.innerHTML = '';
+        if (course.prereqs.length === 0) {
+          prereqWrap.innerHTML = '<span class="font-body text-body-sm text-light-outline">Sin prerrequisitos</span>';
+        } else {
+          course.prereqs.forEach(p => {
+            const np = normCode(p);
+            const pc = courseMap.get(np);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-body-sm hover:opacity-90';
+            chip.textContent = pc ? `${pc.name}` : p;
+            if (pc) {
+              chip.addEventListener('click', () => {
+                selectedCode = pc.code;
+                updateDrawer();
+                renderBoard();
+              });
+            }
+            prereqWrap.appendChild(chip);
+          });
+        }
+
+        // Unlocks
+        const unlockWrap = document.getElementById('drawer-unlocks');
+        unlockWrap.innerHTML = '';
+        const unlocks = unlocksMap.get(course.code) || [];
+        if (unlocks.length === 0) {
+          unlockWrap.innerHTML = '<span class="font-body text-body-sm text-light-outline">No desbloquea cursos posteriores</span>';
+        } else {
+          unlocks.forEach(ucCode => {
+            const uc = courseMap.get(ucCode);
+            if (!uc) return;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-body text-body-sm hover:opacity-90';
+            chip.textContent = uc.name;
+            chip.addEventListener('click', () => {
+              selectedCode = uc.code;
+              updateDrawer();
+              renderBoard();
+            });
+            unlockWrap.appendChild(chip);
+          });
+        }
+      }
+
+      // Filter chips
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(b => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            b.className = isSelected
+              ? 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
+              : 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low';
+          });
+          renderBoard();
+        });
+      });
+
+      // Search
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderBoard();
+      });
+
+      // Toggle connections
+      document.getElementById('toggle-all-lines').addEventListener('click', (e) => {
+        showAllLines = !showAllLines;
+        const btn = e.currentTarget;
+        btn.setAttribute('aria-pressed', showAllLines ? 'true' : 'false');
+        btn.className = showAllLines
+          ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:opacity-90'
+          : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low';
+        document.getElementById('toggle-lines-label').textContent =
+          showAllLines ? 'Conexiones visibles' : 'Solo al seleccionar';
+        drawConnections();
+      });
+
+      // Close drawer
+      document.getElementById('drawer-close').addEventListener('click', () => {
+        selectedCode = null;
+        updateDrawer();
+        renderBoard();
+      });
+
+      window.addEventListener('resize', () => requestAnimationFrame(drawConnections));
+
+      updateMetrics();
+      renderBoard();
+    })();
+  </script>
+
+
+</body></html>
