@@ -6,10 +6,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CourseDrawer } from './components/CourseDrawer';
 import { CurriculumBoard } from './components/CurriculumBoard';
+import { CyclePlannerPage } from './components/CyclePlannerPage';
 import { HeaderBar } from './components/HeaderBar';
 import { LegendStrip } from './components/LegendStrip';
 import { INITIAL_COURSES, normCode } from './data/courses';
-import type { Course, CourseStatus, FilterValue } from './types/curriculum';
+import type { AppPage, Course, CourseStatus, FilterValue } from './types/curriculum';
 
 const STORAGE_KEY = 'utp_malla_sist26p3a_statuses_v1';
 const CURRENT_CYCLE_STORAGE_KEY = 'utp_malla_sist26p3a_current_cycle_v1';
@@ -69,6 +70,7 @@ export default function App() {
   const [statusOverrides, setStatusOverrides] = useState<Record<string, CourseStatus>>(() =>
     loadSavedStatuses()
   );
+  const [activePage, setActivePage] = useState<AppPage>('curriculum');
   const [activeFilter, setActiveFilter] = useState<FilterValue>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
@@ -186,6 +188,8 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <HeaderBar
         courses={courses}
+        activePage={activePage}
+        onPageChange={setActivePage}
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
         searchQuery={searchQuery}
@@ -201,22 +205,32 @@ export default function App() {
       />
 
       <main className="flex-1 flex flex-col relative max-w-[1680px] w-full mx-auto px-5 py-4 gap-3">
-        <LegendStrip onSelectCourse={handleNavigateCourse} />
+        {activePage === 'curriculum' ? (
+          <>
+            <LegendStrip onSelectCourse={handleNavigateCourse} />
 
-        <CurriculumBoard
-          courses={courses}
-          courseMap={courseMap}
-          unlocksMap={unlocksMap}
-          activeFilter={activeFilter}
-          searchQuery={searchQuery}
-          selectedCode={selectedCode}
-          showAllLines={showAllLines}
-          currentCycle={currentCycle}
-          hidePreviousCycles={hidePreviousCycles}
-          onSelectCourse={handleToggleSelectCourse}
-          scrollTargetCode={scrollTargetCode}
-          onScrollHandled={handleScrollHandled}
-        />
+            <CurriculumBoard
+              courses={courses}
+              courseMap={courseMap}
+              unlocksMap={unlocksMap}
+              activeFilter={activeFilter}
+              searchQuery={searchQuery}
+              selectedCode={selectedCode}
+              showAllLines={showAllLines}
+              currentCycle={currentCycle}
+              hidePreviousCycles={hidePreviousCycles}
+              onSelectCourse={handleToggleSelectCourse}
+              scrollTargetCode={scrollTargetCode}
+              onScrollHandled={handleScrollHandled}
+            />
+          </>
+        ) : (
+          <CyclePlannerPage
+            courses={courses}
+            courseMap={courseMap}
+            onInspectCourse={(code) => setSelectedCode(code)}
+          />
+        )}
       </main>
 
       <CourseDrawer

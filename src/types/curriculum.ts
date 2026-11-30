@@ -32,3 +32,11 @@ export interface ConnectionPath {
   kind: 'prereq' | 'unlock' | 'muted';
   opacity: number;
 }
+
+export type AppPage = 'curriculum' | 'planner';
+
+export interface DraftCycle {
+  id: string;
+  name: string;
+  courseCodes: string[];
+}

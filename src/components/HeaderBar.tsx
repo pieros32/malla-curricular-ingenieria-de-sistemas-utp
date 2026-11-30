@@ -1,9 +1,11 @@
-import { Eye, EyeOff, Network, RotateCcw, Search, Waypoints } from 'lucide-react';
+import { CalendarPlus, Eye, EyeOff, LayoutGrid, Network, RotateCcw, Search, Waypoints } from 'lucide-react';
 import { FILTER_OPTIONS } from '../data/courses';
-import type { Course, FilterValue } from '../types/curriculum';
+import type { AppPage, Course, FilterValue } from '../types/curriculum';
 
 interface HeaderBarProps {
   courses: Course[];
+  activePage: AppPage;
+  onPageChange: (page: AppPage) => void;
   activeFilter: FilterValue;
   onFilterChange: (filter: FilterValue) => void;
   searchQuery: string;
@@ -20,6 +22,8 @@ interface HeaderBarProps {
 
 export function HeaderBar({
   courses,
+  activePage,
+  onPageChange,
   activeFilter,
   onFilterChange,
   searchQuery,
@@ -109,8 +113,40 @@ export function HeaderBar({
           </div>
         </div>
 
-        {/* Row 2: Filters, Search & Connection Controls */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        {/* Page Navigation Tabs */}
+        <nav className="flex flex-wrap items-center gap-2" aria-label="Navegación principal">
+          <button
+            type="button"
+            aria-current={activePage === 'curriculum' ? 'page' : undefined}
+            onClick={() => onPageChange('curriculum')}
+            className={
+              activePage === 'curriculum'
+                ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-light-primary text-light-on-primary font-label text-label-lg transition-colors cursor-pointer'
+                : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors cursor-pointer'
+            }
+          >
+            <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+            <span>Malla Curricular</span>
+          </button>
+
+          <button
+            type="button"
+            aria-current={activePage === 'planner' ? 'page' : undefined}
+            onClick={() => onPageChange('planner')}
+            className={
+              activePage === 'planner'
+                ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-light-primary text-light-on-primary font-label text-label-lg transition-colors cursor-pointer'
+                : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors cursor-pointer'
+            }
+          >
+            <CalendarPlus className="w-4 h-4" aria-hidden="true" />
+            <span>Bocetos de Ciclos</span>
+          </button>
+        </nav>
+
+        {/* Row 2: Filters, Search & Connection Controls (Curriculum view only) */}
+        {activePage === 'curriculum' && (
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           {/* Status Filter Chips */}
           <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filtrar por estado">
             {FILTER_OPTIONS.map((opt) => {
@@ -224,6 +260,7 @@ export function HeaderBar({
             )}
           </div>
         </div>
+        )}
       </div>
     </header>
   );
